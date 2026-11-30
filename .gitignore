@@ -10,6 +10,7 @@
 position_meta.json
 risk_flags.json
 *.csv
+!results/live_trades_public.csv
 *.csv.bak
 *.bak
 bars_archive/

@@ -12,6 +12,7 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 | `bot/client.py` | Minimal Toss Securities Open API client (OAuth2, prices, orders, holdings) |
 | `bot/test_daytrade.py` | Unit tests for order and position edge cases (`python test_daytrade.py`) |
 | `research/` | Offline backtests of v1: simulator, 24,000-config search, Monte Carlo (63,248 scenarios), new entry-logic attempts. Summary in `research/REPORT.md` (Korean) |
+| `results/live_trades_public.csv` | Every live trade: ticker, prices, % P&L, entry/exit reason (no quantities or dollar amounts). Made with `results/export_trades.py`. v1 = Nov 23–30, v2 = from Dec 1 |
 | `debate/` | Claude × Gemini cross-debate experiments: Gemini's dip-reversal proposal and four documented anomalies, each tested on design and holdout splits (`*_results.txt`) |
 
 ## Key results
