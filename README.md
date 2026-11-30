@@ -1,4 +1,4 @@
-# From −13% to Risk-Controlled: Diagnosing and Redesigning a Live Day-Trading Bot (Capstone)
+# The Way to an Edge: From −13% to a Risk-Controlled Live Day-Trading Bot (Capstone)
 
 Interactive Data Science Capstone Design, Final Project (custom).
 
