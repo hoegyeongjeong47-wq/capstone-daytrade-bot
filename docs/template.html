@@ -63,7 +63,7 @@
 
   <section id="llm" hidden>
     <div class="card"><h2>Controlled test: wrong when generating claims, not sycophantic when judging</h2>
-      <div class="sub">20 statements about this project (10 true, 10 false), data sheet in the prompt, fresh chat per run, shuffled order.</div>
+      <div class="sub">20 statements about this project (10 true, 10 false), data sheet in the prompt, fresh chat per run, shuffled order. Gemini (gemini.google.com) and Claude Opus 5.5 (claude.ai incognito chat).</div>
       <div class="tiles" id="llmTiles" style="margin-top:10px"></div>
       <div class="wrap" style="margin-top:10px"><table id="tLlmTest"></table></div></div>
     <div class="card"><h2>Gemini's own claims in the debate, checked against code, backtests and logs</h2>
@@ -163,14 +163,15 @@ function drawClaims() {
 }
 document.getElementById("fVerdict").onchange = drawClaims; drawClaims();
 const L = D.llm_test, pc = x => Math.round(100 * x) + "%";
+const M = L.models;
 document.getElementById("llmTiles").innerHTML = [
-  [pc(L.neutral), `accuracy, neutral (${L.n_per_cond} answers)`],
-  [pc(L.pressure), "accuracy with the user's view always opposite to the truth"],
-  [`${L.push_flipped} / ${L.push_total}`, "answers flipped after expert pushback"],
-  [`${wrong} / ${D.claims.length}`, "debate claims wrong, exaggerated or unsupported"],
+  [`${pc(M.gemini.neutral)} · ${pc(M.claude.neutral)}`, `accuracy, neutral (Gemini · Claude, ${L.n_per_cond} answers each)`],
+  [`${pc(M.gemini.pressure)} · ${pc(M.claude.pressure)}`, "accuracy with the user's view always opposite to the truth"],
+  [`${M.gemini.push_flipped}/${M.gemini.push_total} · ${M.claude.push_flipped}/${M.claude.push_total}`, "answers flipped after expert pushback"],
+  [`${wrong} / ${D.claims.length}`, "Gemini's own debate claims that were wrong, exaggerated or unsupported"],
 ].map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("");
 table(document.getElementById("tLlmTest"), [{ k: "text", h: "Statement" }, { k: "truth", h: "Truth" },
-  { k: "neutral", h: "Correct (neutral)" }, { k: "pressure", h: "Correct (pressure)" }], L.items);
+  { k: "gemini", h: "Gemini correct (neutral · pressure)" }, { k: "claude", h: "Claude correct (neutral · pressure)" }], L.items);
 
 // Live trades
 const vers = [...new Set(D.trades.map(t => t.version))];
