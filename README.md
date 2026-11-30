@@ -2,6 +2,8 @@
 
 Interactive Data Science Capstone Design, Final Project (custom).
 
+**Interactive dashboard:** https://hoegyeongjeong47-wq.github.io/capstone-daytrade-bot/
+
 A live US-equity day-trading bot on the Toss Securities Open API, built with free 5-minute data (yfinance). The project tests whether the bot's entry rule has a real edge, redesigns the bot around risk control, and records live execution data.
 
 ## Contents
