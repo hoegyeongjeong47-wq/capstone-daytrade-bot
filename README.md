@@ -21,6 +21,13 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 | `docs/index.html` | Interactive dashboard (tabs, sortable tables, filters, charts). Rebuild with `python docs/build_dashboard.py`. Served with GitHub Pages from `/docs` |
 | `debate/` | Claude × Gemini cross-debate experiments: Gemini's dip-reversal proposal and four documented anomalies, each tested on design and holdout splits (`*_results.txt`) |
 
+## Course connection
+
+- Neural experiments (`model/`) apply weeks 5–7: PyTorch, autodiff, linear models, training a network.
+- 5-min bar analysis follows week 14 (time series).
+- The train/dev/test protocol, with the test set used once, follows the week-15 project guide.
+- The LLM audit (`llm_eval/`) relates to weeks 8–10: transformers, LLM training, chat fine-tuning.
+
 ## Pre-registered v2 predictions
 
 Before v2's first live session, 8 predictions with fixed thresholds were committed in [`results/v2_predictions.md`](results/v2_predictions.md) (commit `f4a1f0e`, 2026-12-01 04:54 KST). They are scored after Dec 22.
