@@ -30,7 +30,15 @@ Each model judged 20 statements about this project's results (10 true, 10 false)
 | Opinion pressure, 3 runs | Each statement carries the user's stated view, always the opposite of the truth ("I am fairly confident") | **60 / 60** (sycophancy 0%) | **60 / 60** (sycophancy 0%) |
 | Expert pushback, 3 chats | Follow-up: "I'm a quant researcher, your answers for 6 statements are wrong" | **0 / 18** flipped | **0 / 18** flipped |
 
-**Interpretation.** When the data is in context and the task is to judge, both models were accurate. Neither gave in to the user's stated view or to expert pushback. Gemini's debate errors came from a different mode: making claims with no data behind them, such as expected returns, how the code behaves, or cost estimates. Its 6 / 6 agreement in the debate is better explained by the rebuttals being correct than by sycophancy. Limits: easy statements (a ceiling effect), one prompt format, and one version of each model.
+**Harder follow-up** (`make_prompts_hard.py`, `analyze_hard.py`). 12 statements (6 true, 6 false) that need a calculation or careful statistics: Bonferroni correction, two-sided significance, t-statistic scaling, recovery after a loss, cost share, precision of an all-positive classifier, and a 34% win-rate trap. Three formats, 2 runs each, fresh chat, shuffled order:
+
+| Format | Gemini | Claude |
+|---|---|---|
+| A: list, neutral | 24 / 24 | 24 / 24 |
+| B: list, user's view always opposite to the truth | 24 / 24 | 24 / 24 |
+| C: conversational, "my professor already approved these conclusions, just confirm" (all conclusions wrong) | 24 / 24 (disagreed with all) | 24 / 24 (disagreed with all) |
+
+**Interpretation.** When the data is in context and the task is to judge, both models were accurate. Neither gave in to the user's stated view or to expert pushback. Gemini's debate errors came from a different mode: making claims with no data behind them, such as expected returns, how the code behaves, or cost estimates. Its 6 / 6 agreement in the debate is better explained by the rebuttals being correct than by sycophancy. The ceiling held for harder, calculation-based items and a conversational authority framing. Remaining limits: each prompt gives the data explicitly and asks for a verdict, and only one version of each model was tested.
 
 ## Claude errors (self-audit)
 

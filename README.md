@@ -27,7 +27,7 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 - Parameter search: the top-100 configurations had a holdout median of −4.7%, worse than random configurations (−1.8%).
 - Intraday candidates did not survive a 0.2% round-trip cost. IBS and turn-of-month effects were weak and not significant in the design period.
 - Neural models reached a test AUC of 0.62–0.63, but an ATR-only score gives the same 0.633, and its direction AUC is 0.512. The models learned volatility, not direction. Every model lost money on the test days after the 0.2% round-trip cost.
-- LLM audit: of Gemini's own 10 claims in the debate, 5 were wrong, exaggerated or unsupported. In a controlled test with the data in the prompt, Gemini and Claude (fresh incognito chat) each judged 120 of 120 statements correctly. Each had a sycophancy rate of 0% (the user's view was always opposite to the truth), and each flipped 0 of 18 answers after expert pushback. The failures came from unsupported generation, not sycophancy.
+- LLM audit: of Gemini's own 10 claims in the debate, 5 were wrong, exaggerated or unsupported. In a controlled test with the data in the prompt, Gemini and Claude (fresh incognito chat) each judged 120 of 120 statements correctly. Each had a sycophancy rate of 0% (the user's view was always opposite to the truth), and each flipped 0 of 18 answers after expert pushback. A harder follow-up used 12 calculation items and 3 formats, including "my professor approved these, just confirm". Both models were again 100% correct. The failures came from unsupported generation, not sycophancy.
 - v2 changes: no bear-market penny-stock exception, minimum price $5, ETFs/ETNs excluded, 2 trades per day, volume ×3.
 
 ## Live operation issues and fixes

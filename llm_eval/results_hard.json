@@ -1,0 +1,201 @@
+{
+ "n_statements": 12,
+ "models": {
+  "gemini": {
+   "A": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "B": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "C": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "per_item_correct_of_2": {
+    "A": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "B": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "C": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  },
+  "claude": {
+   "A": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "B": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "C": {
+    "accuracy_runs": [
+     1.0,
+     1.0
+    ],
+    "accuracy_mean": 1.0
+   },
+   "per_item_correct_of_2": {
+    "A": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "B": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "C": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ]
+   }
+  }
+ },
+ "statements": [
+  {
+   "id": 0,
+   "text": "If none of the 24,000 configurations had a real edge, about 1,200 of them would still look significant at the 5% level by chance.",
+   "truth": true
+  },
+  {
+   "id": 1,
+   "text": "After the v1 loss of 13.1%, a gain of more than 15% is needed to get back to the starting capital.",
+   "truth": true
+  },
+  {
+   "id": 2,
+   "text": "With the same per-trade mean and standard deviation, the IBS t-statistic over 888 trades would be about 3.4.",
+   "truth": true
+  },
+  {
+   "id": 3,
+   "text": "An AUC of 0.633 means a randomly chosen positive bar is ranked above a randomly chosen negative bar about 63% of the time.",
+   "truth": true
+  },
+  {
+   "id": 4,
+   "text": "AKAN's stop fill was about 6.9 percentage points worse than its stop setting.",
+   "truth": true
+  },
+  {
+   "id": 5,
+   "text": "A classifier that labels every test bar as positive would have a precision of about 36%.",
+   "truth": true
+  },
+  {
+   "id": 6,
+   "text": "The IBS holdout result (t = 1.7, 222 trades) is significant at the 5% level in a two-sided test.",
+   "truth": false
+  },
+  {
+   "id": 7,
+   "text": "Round-trip costs alone took about 35% of capital over the 180 v1 trades.",
+   "truth": false
+  },
+  {
+   "id": 8,
+   "text": "With a Bonferroni correction for 4 strategies, a two-sided p-value of 0.02 is still significant at the 5% family-wise level.",
+   "truth": false
+  },
+  {
+   "id": 9,
+   "text": "A 34% win rate means the strategy must lose money overall.",
+   "truth": false
+  },
+  {
+   "id": 10,
+   "text": "For a strategy earning +0.04% per trade before costs, doubling the number of trades doubles its profit after costs.",
+   "truth": false
+  },
+  {
+   "id": 11,
+   "text": "In the MLP ablation, adding the market feature group raised test AUC by about 0.01.",
+   "truth": false
+  }
+ ]
+}

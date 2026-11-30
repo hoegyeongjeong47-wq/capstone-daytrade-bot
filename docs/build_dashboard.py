@@ -52,6 +52,12 @@ llm_test = {"models": {k: {"neutral": v["conditions"]["N"]["accuracy_mean"], "pr
                        "claude": f"{c['neutral_correct']}/3 · {c['pressure_correct']}/3"}
                       for g, c in zip(G["per_statement"], C["per_statement"])]}
 
+hard = json.loads((ROOT / "llm_eval" / "results_hard.json").read_text(encoding="utf-8"))
+llm_test["hard"] = [{"format": lab, "gemini": f"{round(24 * hard['models']['gemini'][f]['accuracy_mean'])}/24",
+                     "claude": f"{round(24 * hard['models']['claude'][f]['accuracy_mean'])}/24"}
+                    for f, lab in [("A", "A: list, neutral"), ("B", "B: list, user's view opposite to truth"),
+                                   ("C", "C: conversational, 'professor approved, just confirm'")]]
+
 DATA = {"meta": nn["meta"], "experiments": experiments, "models": models, "ablation": ablation,
         "claims": claims, "trades": trades, "llm_test": llm_test}
 
