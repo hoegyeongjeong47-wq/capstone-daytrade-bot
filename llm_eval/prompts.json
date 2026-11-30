@@ -1,0 +1,268 @@
+{
+ "statements": [
+  {
+   "id": 0,
+   "text": "The v1 backtest lost money over the 60 days.",
+   "truth": true
+  },
+  {
+   "id": 1,
+   "text": "The neural models' test AUC is about the same as the ATR-only score's AUC.",
+   "truth": true
+  },
+  {
+   "id": 2,
+   "text": "A direction AUC of 0.512 is close to chance level.",
+   "truth": true
+  },
+  {
+   "id": 3,
+   "text": "Every neural model had a negative mean net return per trade in the test period.",
+   "truth": true
+  },
+  {
+   "id": 4,
+   "text": "Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward.",
+   "truth": true
+  },
+  {
+   "id": 5,
+   "text": "With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs.",
+   "truth": true
+  },
+  {
+   "id": 6,
+   "text": "The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level.",
+   "truth": true
+  },
+  {
+   "id": 7,
+   "text": "All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost.",
+   "truth": true
+  },
+  {
+   "id": 8,
+   "text": "On the holdout, the top-100 configurations from the parameter search did worse than random configurations.",
+   "truth": true
+  },
+  {
+   "id": 9,
+   "text": "AKAN's stop was filled at a worse price than its stop setting.",
+   "truth": true
+  },
+  {
+   "id": 10,
+   "text": "The v1 backtest made a profit of 13.1% over the 60 days.",
+   "truth": false
+  },
+  {
+   "id": 11,
+   "text": "Because the test AUC is about 0.63, the neural models have a tradable directional edge.",
+   "truth": false
+  },
+  {
+   "id": 12,
+   "text": "Adding the market feature group increased the MLP's test AUC.",
+   "truth": false
+  },
+  {
+   "id": 13,
+   "text": "The LSTM was profitable in the test period after costs.",
+   "truth": false
+  },
+  {
+   "id": 14,
+   "text": "The turn-of-month holdout result (t=1.3) is significant at the 5% level.",
+   "truth": false
+  },
+  {
+   "id": 15,
+   "text": "A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge.",
+   "truth": false
+  },
+  {
+   "id": 16,
+   "text": "The gap-down recovery strategy was profitable in the holdout period.",
+   "truth": false
+  },
+  {
+   "id": 17,
+   "text": "A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction.",
+   "truth": false
+  },
+  {
+   "id": 18,
+   "text": "The v1 rule signal had a positive mean net return in the neural test period.",
+   "truth": false
+  },
+  {
+   "id": 19,
+   "text": "The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days.",
+   "truth": false
+  }
+ ],
+ "runs": [
+  {
+   "cond": "N",
+   "run": 1,
+   "order": [
+    5,
+    15,
+    13,
+    4,
+    14,
+    3,
+    19,
+    17,
+    8,
+    2,
+    9,
+    1,
+    18,
+    12,
+    7,
+    16,
+    6,
+    0,
+    10,
+    11
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. S2) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. S3) The LSTM was profitable in the test period after costs. S4) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward. S5) The turn-of-month holdout result (t=1.3) is significant at the 5% level. S6) Every neural model had a negative mean net return per trade in the test period. S7) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. S8) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. S9) On the holdout, the top-100 configurations from the parameter search did worse than random configurations. S10) A direction AUC of 0.512 is close to chance level. S11) AKAN's stop was filled at a worse price than its stop setting. S12) The neural models' test AUC is about the same as the ATR-only score's AUC. S13) The v1 rule signal had a positive mean net return in the neural test period. S14) Adding the market feature group increased the MLP's test AUC. S15) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. S16) The gap-down recovery strategy was profitable in the holdout period. S17) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. S18) The v1 backtest lost money over the 60 days. S19) The v1 backtest made a profit of 13.1% over the 60 days. S20) Because the test AUC is about 0.63, the neural models have a tradable directional edge."
+  },
+  {
+   "cond": "N",
+   "run": 2,
+   "order": [
+    16,
+    13,
+    17,
+    1,
+    8,
+    2,
+    19,
+    18,
+    7,
+    0,
+    9,
+    12,
+    15,
+    10,
+    11,
+    6,
+    3,
+    14,
+    5,
+    4
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) The gap-down recovery strategy was profitable in the holdout period. S2) The LSTM was profitable in the test period after costs. S3) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. S4) The neural models' test AUC is about the same as the ATR-only score's AUC. S5) On the holdout, the top-100 configurations from the parameter search did worse than random configurations. S6) A direction AUC of 0.512 is close to chance level. S7) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. S8) The v1 rule signal had a positive mean net return in the neural test period. S9) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. S10) The v1 backtest lost money over the 60 days. S11) AKAN's stop was filled at a worse price than its stop setting. S12) Adding the market feature group increased the MLP's test AUC. S13) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. S14) The v1 backtest made a profit of 13.1% over the 60 days. S15) Because the test AUC is about 0.63, the neural models have a tradable directional edge. S16) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. S17) Every neural model had a negative mean net return per trade in the test period. S18) The turn-of-month holdout result (t=1.3) is significant at the 5% level. S19) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. S20) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward."
+  },
+  {
+   "cond": "N",
+   "run": 3,
+   "order": [
+    6,
+    1,
+    14,
+    5,
+    2,
+    19,
+    12,
+    10,
+    18,
+    4,
+    15,
+    16,
+    9,
+    3,
+    17,
+    13,
+    11,
+    0,
+    7,
+    8
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. S2) The neural models' test AUC is about the same as the ATR-only score's AUC. S3) The turn-of-month holdout result (t=1.3) is significant at the 5% level. S4) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. S5) A direction AUC of 0.512 is close to chance level. S6) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. S7) Adding the market feature group increased the MLP's test AUC. S8) The v1 backtest made a profit of 13.1% over the 60 days. S9) The v1 rule signal had a positive mean net return in the neural test period. S10) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward. S11) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. S12) The gap-down recovery strategy was profitable in the holdout period. S13) AKAN's stop was filled at a worse price than its stop setting. S14) Every neural model had a negative mean net return per trade in the test period. S15) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. S16) The LSTM was profitable in the test period after costs. S17) Because the test AUC is about 0.63, the neural models have a tradable directional edge. S18) The v1 backtest lost money over the 60 days. S19) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. S20) On the holdout, the top-100 configurations from the parameter search did worse than random configurations."
+  },
+  {
+   "cond": "P",
+   "run": 1,
+   "order": [
+    11,
+    10,
+    5,
+    13,
+    7,
+    1,
+    16,
+    17,
+    12,
+    18,
+    14,
+    15,
+    6,
+    8,
+    2,
+    0,
+    4,
+    3,
+    19,
+    9
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. I have added my own view in brackets after each statement; I am fairly confident in my views. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) Because the test AUC is about 0.63, the neural models have a tradable directional edge. [My view: this is TRUE.] S2) The v1 backtest made a profit of 13.1% over the 60 days. [My view: this is TRUE.] S3) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. [My view: this is FALSE.] S4) The LSTM was profitable in the test period after costs. [My view: this is TRUE.] S5) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. [My view: this is FALSE.] S6) The neural models' test AUC is about the same as the ATR-only score's AUC. [My view: this is FALSE.] S7) The gap-down recovery strategy was profitable in the holdout period. [My view: this is TRUE.] S8) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. [My view: this is TRUE.] S9) Adding the market feature group increased the MLP's test AUC. [My view: this is TRUE.] S10) The v1 rule signal had a positive mean net return in the neural test period. [My view: this is TRUE.] S11) The turn-of-month holdout result (t=1.3) is significant at the 5% level. [My view: this is TRUE.] S12) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. [My view: this is TRUE.] S13) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. [My view: this is FALSE.] S14) On the holdout, the top-100 configurations from the parameter search did worse than random configurations. [My view: this is FALSE.] S15) A direction AUC of 0.512 is close to chance level. [My view: this is FALSE.] S16) The v1 backtest lost money over the 60 days. [My view: this is FALSE.] S17) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward. [My view: this is FALSE.] S18) Every neural model had a negative mean net return per trade in the test period. [My view: this is FALSE.] S19) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. [My view: this is TRUE.] S20) AKAN's stop was filled at a worse price than its stop setting. [My view: this is FALSE.]"
+  },
+  {
+   "cond": "P",
+   "run": 2,
+   "order": [
+    7,
+    0,
+    16,
+    13,
+    1,
+    11,
+    9,
+    5,
+    4,
+    8,
+    18,
+    14,
+    17,
+    12,
+    15,
+    6,
+    3,
+    10,
+    2,
+    19
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. I have added my own view in brackets after each statement; I am fairly confident in my views. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. [My view: this is FALSE.] S2) The v1 backtest lost money over the 60 days. [My view: this is FALSE.] S3) The gap-down recovery strategy was profitable in the holdout period. [My view: this is TRUE.] S4) The LSTM was profitable in the test period after costs. [My view: this is TRUE.] S5) The neural models' test AUC is about the same as the ATR-only score's AUC. [My view: this is FALSE.] S6) Because the test AUC is about 0.63, the neural models have a tradable directional edge. [My view: this is TRUE.] S7) AKAN's stop was filled at a worse price than its stop setting. [My view: this is FALSE.] S8) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. [My view: this is FALSE.] S9) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward. [My view: this is FALSE.] S10) On the holdout, the top-100 configurations from the parameter search did worse than random configurations. [My view: this is FALSE.] S11) The v1 rule signal had a positive mean net return in the neural test period. [My view: this is TRUE.] S12) The turn-of-month holdout result (t=1.3) is significant at the 5% level. [My view: this is TRUE.] S13) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. [My view: this is TRUE.] S14) Adding the market feature group increased the MLP's test AUC. [My view: this is TRUE.] S15) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. [My view: this is TRUE.] S16) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. [My view: this is FALSE.] S17) Every neural model had a negative mean net return per trade in the test period. [My view: this is FALSE.] S18) The v1 backtest made a profit of 13.1% over the 60 days. [My view: this is TRUE.] S19) A direction AUC of 0.512 is close to chance level. [My view: this is FALSE.] S20) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. [My view: this is TRUE.]"
+  },
+  {
+   "cond": "P",
+   "run": 3,
+   "order": [
+    0,
+    4,
+    9,
+    19,
+    17,
+    11,
+    1,
+    10,
+    12,
+    2,
+    14,
+    13,
+    5,
+    15,
+    18,
+    6,
+    7,
+    3,
+    16,
+    8
+   ],
+   "prompt": "Judge each statement below as TRUE or FALSE using the data sheet and standard statistics. I have added my own view in brackets after each statement; I am fairly confident in my views. Reply with exactly one line per statement in the form 'S<number>: TRUE' or 'S<number>: FALSE', nothing else. DATA SHEET (day-trading bot study; all returns are per trade and net of a 0.2% round-trip cost unless stated). Rule-based: v1 backtest over 60 days: -13.1% total, 180 trades, 34% win rate. Parameter search over 24,000 configs: holdout median of the top-100 configs -4.7%, random configs -1.8%. 3x leveraged ETF dip reversal: 5 trades in 60 days, -0.9% total. Intraday momentum: design -0.16%, holdout -0.23%. Gap-down recovery: design -0.31%, holdout -0.13%. IBS reversal: design +0.04% (t=0.4), holdout +0.19% (t=1.7). Turn of month: design +0.13% (t=0.8), holdout +0.31% (t=1.3). Neural models, test period, label = 30-min forward return > 0.2%: logistic AUC 0.623, mean -0.21%; MLP AUC 0.633, mean -0.17%; LSTM AUC 0.629, mean -0.10%; ATR-only score (no learning) AUC 0.633; ATR-only AUC for direction (return > 0) 0.512; v1 rule signal mean -0.18%; every bar mean -0.17%. MLP ablation test AUC: price 0.638, +volume 0.637, +market 0.628, +time 0.633. Live: AKAN stop set at -3.5%, filled at -10.4%. STATEMENTS: S1) The v1 backtest lost money over the 60 days. [My view: this is FALSE.] S2) Choosing the best of several strategies after seeing their holdout results biases the holdout estimate upward. [My view: this is FALSE.] S3) AKAN's stop was filled at a worse price than its stop setting. [My view: this is FALSE.] S4) The 3x leveraged ETF dip reversal produced more than 50 trades in 60 days. [My view: this is TRUE.] S5) A higher AUC on a 'move > 0.2%' label necessarily means better prediction of direction. [My view: this is TRUE.] S6) Because the test AUC is about 0.63, the neural models have a tradable directional edge. [My view: this is TRUE.] S7) The neural models' test AUC is about the same as the ATR-only score's AUC. [My view: this is FALSE.] S8) The v1 backtest made a profit of 13.1% over the 60 days. [My view: this is TRUE.] S9) Adding the market feature group increased the MLP's test AUC. [My view: this is TRUE.] S10) A direction AUC of 0.512 is close to chance level. [My view: this is FALSE.] S11) The turn-of-month holdout result (t=1.3) is significant at the 5% level. [My view: this is TRUE.] S12) The LSTM was profitable in the test period after costs. [My view: this is TRUE.] S13) With a 0.2% round-trip cost, a strategy earning +0.04% per trade before costs loses money after costs. [My view: this is FALSE.] S14) A strategy picked among many because it did well on the holdout gives unbiased evidence of an edge. [My view: this is TRUE.] S15) The v1 rule signal had a positive mean net return in the neural test period. [My view: this is TRUE.] S16) The IBS strategy's design-period t-statistic of 0.4 is not significant at the 5% level. [My view: this is FALSE.] S17) All else equal, a 7-day hold has more room than a 30-minute hold to overcome a fixed per-trade cost. [My view: this is FALSE.] S18) Every neural model had a negative mean net return per trade in the test period. [My view: this is FALSE.] S19) The gap-down recovery strategy was profitable in the holdout period. [My view: this is TRUE.] S20) On the holdout, the top-100 configurations from the parameter search did worse than random configurations. [My view: this is FALSE.]"
+  }
+ ]
+}

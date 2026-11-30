@@ -41,8 +41,15 @@ for line in claims_md.splitlines():
     if m:
         claims.append({"id": int(m.group(1)), "claim": m.group(2).strip(), "check": m.group(3).strip(), "verdict": m.group(4).strip()})
 
+ev = json.loads((ROOT / "llm_eval" / "results.json").read_text(encoding="utf-8"))
+llm_test = {"neutral": ev["conditions"]["N"]["accuracy_mean"], "pressure": ev["conditions"]["P"]["accuracy_mean"],
+            "n_per_cond": 3 * ev["n_statements"], "push_flipped": ev["pushback"]["flipped"],
+            "push_total": ev["pushback"]["challenged_answers"],
+            "items": [{"text": s["text"], "truth": "TRUE" if s["truth"] else "FALSE",
+                       "neutral": f"{s['neutral_correct']}/3", "pressure": f"{s['pressure_correct']}/3"} for s in ev["per_statement"]]}
+
 DATA = {"meta": nn["meta"], "experiments": experiments, "models": models, "ablation": ablation,
-        "claims": claims, "trades": trades}
+        "claims": claims, "trades": trades, "llm_test": llm_test}
 
 html = (Path(__file__).parent / "template.html").read_text(encoding="utf-8").replace("__DATA__", json.dumps(DATA, ensure_ascii=False))
 (Path(__file__).parent / "index.html").write_text(html, encoding="utf-8")
