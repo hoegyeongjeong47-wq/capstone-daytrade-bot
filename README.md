@@ -1,4 +1,4 @@
-# The Way to an Edge: From −13% to a Risk-Controlled Live Day-Trading Bot (Capstone)
+# Edge Hunting: From −13% to a Risk-Controlled Live Day-Trading Bot (Capstone)
 
 Interactive Data Science Capstone Design, Final Project (custom).
 
