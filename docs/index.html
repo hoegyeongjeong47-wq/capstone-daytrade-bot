@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is There an Edge?</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#f7f8fa; --card:#fff; --ink:#15181d; --muted:#5b6472; --line:#e3e6ea; --accent:#2457a6; --pos:#1f8a4c; --neg:#c0392b; --warn:#b7791f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f1216; --card:#171b21; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a3038; --accent:#7aa7ff; --pos:#4cc38a; --neg:#ff7b6b; --warn:#e0b050; } }
+  :root[data-theme="dark"] { --bg:#0f1216; --card:#171b21; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a3038; --accent:#7aa7ff; --pos:#4cc38a; --neg:#ff7b6b; --warn:#e0b050; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header, main { max-width:1080px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:8px 0 4px; } h2 { font-size:16px; margin:0 0 8px; }
+  .sub { color:var(--muted); }
+  nav { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  nav button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:999px; cursor:pointer; }
+  nav button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .tile b { display:block; font-size:22px; } .tile span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; cursor:pointer; user-select:none; }
+  .pos { color:var(--pos); } .neg { color:var(--neg); } .warn { color:var(--warn); }
+  .wrap { overflow-x:auto; }
+  .chart { position:relative; height:300px; }
+  select { background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  section[hidden] { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Is There an Edge?</h1>
+  <div class="sub">Validating a retail day-trading bot: rule-based backtests, PyTorch models, and a check of LLM debate claims. Interactive Data Science Capstone · Hoegyeong Jung</div>
+  <nav id="tabs">
+    <button data-t="overview" class="on">Overview</button>
+    <button data-t="nn">Neural models</button>
+    <button data-t="exp">Strategy experiments</button>
+    <button data-t="llm">LLM claim check</button>
+    <button data-t="live">Live trades</button>
+  </nav>
+</header>
+<main>
+  <section id="overview">
+    <div class="tiles" id="tiles"></div>
+    <div class="card"><h2>Mean net return per test trade (30-min hold, after 0.2% round trip)</h2><div class="chart"><canvas id="cOverview"></canvas></div></div>
+  </section>
+
+  <section id="nn" hidden>
+    <div class="card"><h2>Models on the test days (used once)</h2><div class="sub" id="nnMeta"></div>
+      <div class="wrap"><table id="tModels"></table></div></div>
+    <div class="card"><h2>Ablation: MLP test AUC as feature groups are added</h2><div class="sub">AUC 0.5 = no better than chance.</div><div class="chart"><canvas id="cAbl"></canvas></div></div>
+  </section>
+
+  <section id="exp" hidden>
+    <div class="card"><h2>Per-trade net return: design period vs holdout</h2>
+      <label class="sub">Show <select id="fGroup"><option value="">all</option><option>Rule-based</option><option>LLM proposal</option><option>Anomaly</option></select></label>
+      <div class="chart"><canvas id="cExp"></canvas></div><div class="wrap"><table id="tExp"></table></div></div>
+  </section>
+
+  <section id="llm" hidden>
+    <div class="card"><h2>Gemini's claims, checked against code, backtests and logs</h2>
+      <label class="sub">Verdict <select id="fVerdict"><option value="">all</option></select></label>
+      <div class="wrap"><table id="tClaims"></table></div></div>
+  </section>
+
+  <section id="live" hidden>
+    <div class="card"><h2>Live trades</h2>
+      <label class="sub">Version <select id="fVer"><option value="">all</option></select></label>
+      <div class="wrap"><table id="tTrades"></table></div></div>
+  </section>
+</main>
+<script>
+const D = {"meta": {"rows": 257842, "symbols": 103, "days": 60, "train": ["2026-09-03", "2026-10-23"], "dev": ["2026-10-26", "2026-11-10"], "test": ["2026-11-11", "2026-11-27"], "cost_round_trip": 0.002, "hold_minutes": 30, "runtime_sec": 94.3}, "experiments": [{"name": "v1 backtest (60 days)", "group": "Rule-based", "design": null, "holdout": null, "note": "−13.1% total, 180 trades, 34% win"}, {"name": "Gemini 3× ETF dip reversal", "group": "LLM proposal", "design": null, "holdout": -0.17, "note": "5 trades, −0.9% total"}, {"name": "Intraday momentum (QQQ 1h)", "group": "Anomaly", "design": -0.156, "holdout": -0.227, "note": "corr +0.04"}, {"name": "SPY gap-down recovery", "group": "Anomaly", "design": -0.308, "holdout": -0.132, "note": ""}, {"name": "QQQ IBS reversal (2–3d)", "group": "Anomaly", "design": 0.038, "holdout": 0.191, "note": "t = 0.4 / 1.7"}, {"name": "Turn of month (7d)", "group": "Anomaly", "design": 0.133, "holdout": 0.305, "note": "t = 0.8 / 1.3"}], "models": [{"name": "Logistic (linear)", "dev_auc": 0.6826456068491632, "test_auc": 0.6230762073778048, "n": 6647, "mean": -0.2079, "win": 0.45825184293666316}, {"name": "MLP 2×64", "dev_auc": 0.6808733106331987, "test_auc": 0.6327343237954898, "n": 824, "mean": -0.175, "win": 0.46601941747572817}, {"name": "LSTM, 12-bar window", "dev_auc": 0.6766619628859537, "test_auc": 0.6287118196151708, "n": 819, "mean": -0.0976, "win": 0.45787545787545786}, {"name": "ATR only (no learning)", "dev_auc": null, "test_auc": 0.633, "n": null, "mean": null, "win": null}, {"name": "v1 rule signal", "dev_auc": null, "test_auc": null, "n": 212, "mean": -0.1791, "win": 0.4009433962264151}, {"name": "Every bar (no model)", "dev_auc": null, "test_auc": null, "n": 50709, "mean": -0.1674, "win": 0.35611035516377765}], "ablation": [{"name": "price", "test_auc": 0.6375919219711355, "dev_auc": 0.6744624179899823}, {"name": "price+volume", "test_auc": 0.6365781684428349, "dev_auc": 0.6757959154301045}, {"name": "price+volume+market", "test_auc": 0.62810316445555, "dev_auc": 0.681352948423288}, {"name": "price+volume+market+time", "test_auc": 0.6325338749435183, "dev_auc": 0.6797545324866692}], "claims": [{"id": 1, "claim": "The ETF model \"forces\" IEF holdings even when IEF is in a downtrend", "check": "Code: IEF is chosen over BIL only if its 3-month return is higher", "verdict": "Wrong"}, {"id": 2, "claim": "180 trades would burn 60–90% of the seed on friction alone", "check": "180 trades × 49% sizing × 0.2–0.5% round trip ≈ 18–44%; the full backtest lost 13.1%", "verdict": "Exaggerated"}, {"id": 3, "claim": "One-way slippage on Toss fractional market orders is 0.15–0.4%, even for liquid names", "check": "Not yet measurable; v2 logs signal-vs-fill slippage", "verdict": "Pending"}, {"id": 4, "claim": "3× ETF dip-reversal (VWAP −2.5%, RSI ≤ 25) would target +2.5–3.5% per trade", "check": "Backtest, 60 days: 5 trades, −0.9% net; 6 of 8 nearby settings negative", "verdict": "Wrong"}, {"id": 5, "claim": "Intraday momentum has largely decayed since 2018", "check": "QQQ 1 h, 2024–26: corr +0.04, net −0.16% / −0.23% per trade", "verdict": "Consistent"}, {"id": 6, "claim": "IBS reversal has low decay; it is the most durable retail edge", "check": "Design period t = 0.4 (not significant)", "verdict": "Not supported"}, {"id": 7, "claim": "Turn-of-month effect has low decay", "check": "t = 0.8 / 1.3, about half of it above baseline", "verdict": "Weakly supported"}, {"id": 8, "claim": "Gap-down recovery has medium decay", "check": "No edge in either period (−0.31% / −0.13%)", "verdict": "Not supported"}, {"id": 9, "claim": "Choosing strategies after seeing the holdout contaminates the holdout", "check": "Methodology (same as course slides 27–28)", "verdict": "Correct"}, {"id": 10, "claim": "Penny-stock stops at −3.5% will slip to −10% or worse", "check": "Live: AKAN −10.4%, DKI −5.2%", "verdict": "Consistent"}], "trades": [{"logged_time_kst": "2026-11-23 12:38:24", "version": "v1", "symbol": "BRAI", "side": "BUY", "entry_price": "2.31", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 7.4x)"}, {"logged_time_kst": "2026-11-23 13:21:50", "version": "v1", "symbol": "GMM", "side": "BUY", "entry_price": "1.52", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 1.9x)"}, {"logged_time_kst": "2026-11-24 23:42:43", "version": "v1", "symbol": "AKAN", "side": "BUY", "entry_price": "6.03", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 2.2x)"}, {"logged_time_kst": "2026-11-24 23:48:36", "version": "v1", "symbol": "AKAN", "side": "SELL", "entry_price": "6.03", "exit_price": "5.42", "pnl_pct": "-10.42", "entry_or_exit_reason": "STOP_LOSS_OR_VWAP_BREAK"}, {"logged_time_kst": "2026-11-26 03:34:10", "version": "v1", "symbol": "DKI", "side": "BUY", "entry_price": "1.19", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 1.9x)"}, {"logged_time_kst": "2026-11-26 03:36:40", "version": "v1", "symbol": "DKI", "side": "SELL", "entry_price": "1.19", "exit_price": "1.13", "pnl_pct": "-5.24", "entry_or_exit_reason": "STOP_LOSS"}, {"logged_time_kst": "2026-11-28 00:45:00", "version": "v1", "symbol": "BE", "side": "BUY", "entry_price": "160.62", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 1.6x)"}, {"logged_time_kst": "2026-11-28 01:34:00", "version": "v1", "symbol": "COHR", "side": "BUY", "entry_price": "219.92", "exit_price": "", "pnl_pct": "", "entry_or_exit_reason": "BULL_MARKET_VWAP_BREAKOUT (Vol 1.9x)"}, {"logged_time_kst": "2026-11-30 23:45:21", "version": "v1", "symbol": "BE", "side": "SELL", "entry_price": "160.62", "exit_price": "177.34", "pnl_pct": "10.22", "entry_or_exit_reason": "TAKE_PROFIT"}, {"logged_time_kst": "2026-11-30 23:45:21", "version": "v1", "symbol": "COHR", "side": "SELL", "entry_price": "219.92", "exit_price": "239.93", "pnl_pct": "8.91", "entry_or_exit_reason": "TAKE_PROFIT"}]};
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (x, d = 3) => x == null || x === "" ? "–" : (+x).toFixed(d);
+const cls = x => x == null || x === "" ? "" : (+x > 0 ? "pos" : +x < 0 ? "neg" : "");
+
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach(s => s.hidden = s.id !== b.dataset.t);
+  try { localStorage.setItem("tab", b.dataset.t); } catch (e) {}
+});
+try { const t = localStorage.getItem("tab"); if (t) document.querySelector(`#tabs button[data-t="${t}"]`)?.click(); } catch (e) {}
+
+function table(el, cols, rows) {
+  let sortKey = null, asc = true;
+  const draw = () => {
+    const r = [...rows];
+    if (sortKey) r.sort((a, b) => ((a[sortKey] ?? -1e9) > (b[sortKey] ?? -1e9) ? 1 : -1) * (asc ? 1 : -1));
+    el.innerHTML = "<tr>" + cols.map(c => `<th data-k="${c.k}">${c.h}</th>`).join("") + "</tr>" +
+      r.map(x => "<tr>" + cols.map(c => `<td class="${c.c ? c.c(x[c.k], x) : ""}">${c.f ? c.f(x[c.k], x) : (x[c.k] ?? "–")}</td>`).join("") + "</tr>").join("");
+    el.querySelectorAll("th").forEach(th => th.onclick = () => { asc = sortKey === th.dataset.k ? !asc : true; sortKey = th.dataset.k; draw(); });
+  };
+  draw();
+}
+
+// Overview
+const mlp = D.models.find(m => m.name.startsWith("MLP")), atr = D.models.find(m => m.name.startsWith("ATR"));
+const wrong = D.claims.filter(c => /Wrong|Exaggerated|Not supported/.test(c.verdict)).length;
+document.getElementById("tiles").innerHTML = [
+  ["−13.1%", "v1 rule backtest, 60 days"],
+  [`${fmt(mlp.test_auc)} = ${fmt(atr.test_auc)}`, "MLP test AUC = ATR-only (no learning): volatility, not direction"],
+  [`${wrong} / ${D.claims.length}`, "Gemini claims wrong, exaggerated or unsupported"],
+  [`${D.meta.rows.toLocaleString()}`, `5-min samples, ${D.meta.symbols} stocks, ${D.meta.days} days`],
+].map(([v, l]) => `<div class="tile"><b>${v}</b><span>${l}</span></div>`).join("");
+
+const barColors = v => v.map(x => x >= 0 ? css("--pos") : css("--neg"));
+const ovRows = D.models.filter(m => m.mean != null);
+new Chart(document.getElementById("cOverview"), { type: "bar",
+  data: { labels: ovRows.map(m => m.name), datasets: [{ label: "% per trade", data: ovRows.map(m => m.mean), backgroundColor: barColors(ovRows.map(m => m.mean)) }] },
+  options: { maintainAspectRatio: false, indexAxis: "y", plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `${c.raw.toFixed(3)}% (n=${ovRows[c.dataIndex].n})` } } },
+    scales: { x: { ticks: { color: css("--muted") }, grid: { color: css("--line") } }, y: { ticks: { color: css("--ink") }, grid: { display: false } } } } });
+
+// Neural models
+const m = D.meta;
+document.getElementById("nnMeta").textContent = `Train ${m.train[0]}–${m.train[1]} · Dev ${m.dev[0]}–${m.dev[1]} · Test ${m.test[0]}–${m.test[1]} · ${m.hold_minutes}-min hold · cost ${100 * m.cost_round_trip}% round trip`;
+table(document.getElementById("tModels"), [
+  { k: "name", h: "Model" }, { k: "dev_auc", h: "Dev AUC", f: v => fmt(v) }, { k: "test_auc", h: "Test AUC", f: v => fmt(v) },
+  { k: "n", h: "Test trades", f: v => v == null ? "–" : (+v).toLocaleString() },
+  { k: "mean", h: "Mean net %/trade", f: v => fmt(v), c: cls }, { k: "win", h: "Win rate", f: v => v == null ? "–" : (100 * v).toFixed(0) + "%" },
+], D.models);
+new Chart(document.getElementById("cAbl"), { type: "line",
+  data: { labels: D.ablation.map(a => a.name), datasets: [
+    { label: "Test AUC", data: D.ablation.map(a => a.test_auc), borderColor: css("--accent"), backgroundColor: css("--accent") },
+    { label: "Dev AUC", data: D.ablation.map(a => a.dev_auc), borderColor: css("--muted"), backgroundColor: css("--muted"), borderDash: [4, 4] }] },
+  options: { maintainAspectRatio: false, plugins: { legend: { labels: { color: css("--ink") } } },
+    scales: { x: { ticks: { color: css("--muted") }, grid: { color: css("--line") } }, y: { suggestedMin: 0.48, suggestedMax: 0.6, ticks: { color: css("--muted") }, grid: { color: css("--line") } } } } });
+
+// Strategy experiments
+let expChart;
+function drawExp() {
+  const g = document.getElementById("fGroup").value;
+  const rows = D.experiments.filter(e => !g || e.group === g);
+  expChart?.destroy();
+  expChart = new Chart(document.getElementById("cExp"), { type: "bar",
+    data: { labels: rows.map(r => r.name), datasets: [
+      { label: "Design period", data: rows.map(r => r.design), backgroundColor: css("--muted") },
+      { label: "Holdout (once)", data: rows.map(r => r.holdout), backgroundColor: css("--accent") }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { labels: { color: css("--ink") } } },
+      scales: { x: { ticks: { color: css("--muted") }, grid: { display: false } }, y: { title: { display: true, text: "% per trade, net", color: css("--muted") }, ticks: { color: css("--muted") }, grid: { color: css("--line") } } } } });
+  table(document.getElementById("tExp"), [
+    { k: "name", h: "Experiment" }, { k: "group", h: "Type" }, { k: "design", h: "Design %", f: v => fmt(v), c: cls },
+    { k: "holdout", h: "Holdout %", f: v => fmt(v), c: cls }, { k: "note", h: "Note" }], rows);
+}
+document.getElementById("fGroup").onchange = drawExp; drawExp();
+
+// LLM claims
+const vs = [...new Set(D.claims.map(c => c.verdict))];
+document.getElementById("fVerdict").innerHTML += vs.map(v => `<option>${v}</option>`).join("");
+const vcls = v => /Wrong|Exaggerated|Not supported/.test(v) ? "neg" : /Correct|Consistent/.test(v) ? "pos" : "warn";
+function drawClaims() {
+  const v = document.getElementById("fVerdict").value;
+  table(document.getElementById("tClaims"), [{ k: "id", h: "#" }, { k: "claim", h: "Claim" }, { k: "check", h: "How it was checked" }, { k: "verdict", h: "Verdict", c: vcls }],
+    D.claims.filter(c => !v || c.verdict === v));
+}
+document.getElementById("fVerdict").onchange = drawClaims; drawClaims();
+
+// Live trades
+const vers = [...new Set(D.trades.map(t => t.version))];
+document.getElementById("fVer").innerHTML += vers.map(v => `<option>${v}</option>`).join("");
+function drawTrades() {
+  const v = document.getElementById("fVer").value;
+  table(document.getElementById("tTrades"), [
+    { k: "logged_time_kst", h: "Time (KST)" }, { k: "version", h: "Ver" }, { k: "symbol", h: "Symbol" }, { k: "side", h: "Side" },
+    { k: "entry_price", h: "Entry" }, { k: "exit_price", h: "Exit" }, { k: "pnl_pct", h: "P&L %", c: cls }, { k: "entry_or_exit_reason", h: "Reason" }],
+    D.trades.filter(t => !v || t.version === v));
+}
+document.getElementById("fVer").onchange = drawTrades; drawTrades();
+</script>
+</body>
+</html>

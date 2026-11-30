@@ -1,0 +1,22 @@
+rows 257,842  symbols 103  days 60 (train 2026-09-03~2026-10-23, dev ~2026-11-10, test ~2026-11-27)
+label base rate (fwd > 0.2%): {'train': 0.2625, 'dev': 0.2729, 'test': 0.3561}
+
+[models, all features]
+  logistic (linear)            devAUC 0.683  testAUC 0.623  test trades n=6647 mean -0.208%
+  MLP 2x64                     devAUC 0.681  testAUC 0.633  test trades n=824 mean -0.175%
+
+[ablation, MLP]
+  MLP price (cumulative)       devAUC 0.674  testAUC 0.638  test trades n=253 mean +0.077%
+  MLP volume (cumulative)      devAUC 0.676  testAUC 0.637  test trades n=209 mean -0.094%
+  MLP market (cumulative)      devAUC 0.681  testAUC 0.628  test trades n=577 mean -0.385%
+  MLP time (cumulative)        devAUC 0.680  testAUC 0.633  test trades n=310 mean +0.019%
+
+[LSTM]
+  LSTM(32), 12-bar window      devAUC 0.677  testAUC 0.629  test trades n=819 mean -0.098%
+
+[baselines on test, 30-min hold, net of 0.2%]  all bars n=50,709 mean -0.167%  |  v1 rule n=212 mean -0.179%
+
+saved model\nn_results.json  (94.3 s)
+
+[diagnostic, test]  ATR-only AUC: label 0.633 | big down move 0.618 | direction (fwd>0) 0.512
+-> the models' AUC is explained by volatility, not direction.

@@ -13,6 +13,9 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 | `bot/test_daytrade.py` | Unit tests for order and position edge cases (`python test_daytrade.py`) |
 | `research/` | Offline backtests of v1: simulator, 24,000-config search, Monte Carlo (63,248 scenarios), new entry-logic attempts. Summary in `research/REPORT.md` (Korean) |
 | `results/live_trades_public.csv` | Every live trade: ticker, prices, % P&L, entry/exit reason (no quantities or dollar amounts). Made with `results/export_trades.py`. v1 = Nov 23–30, v2 = from Dec 1 |
+| `model/nn_experiment.py` | PyTorch models (logistic, MLP, LSTM) on 257,842 five-minute samples. Train, dev and test are split by date; the test is used once. Includes ablation and baselines. Results: `model/nn_results.json`, `model/nn_results.txt` |
+| `results/llm_claims.md` | Audit of the LLM debate: 10 Gemini claims checked against code, backtests and logs, plus a sycophancy count |
+| `docs/index.html` | Interactive dashboard (tabs, sortable tables, filters, charts). Rebuild with `python docs/build_dashboard.py`. Served with GitHub Pages from `/docs` |
 | `debate/` | Claude × Gemini cross-debate experiments: Gemini's dip-reversal proposal and four documented anomalies, each tested on design and holdout splits (`*_results.txt`) |
 
 ## Key results
@@ -20,6 +23,8 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 - v1 backtest (60 days, 5-min bars): **−13.1%**, 180 trades, 34% win rate.
 - Parameter search: the top-100 configurations had a holdout median of −4.7%, worse than random configurations (−1.8%).
 - Intraday candidates did not survive a 0.2% round-trip cost. IBS and turn-of-month effects were weak and not significant in the design period.
+- Neural models reached a test AUC of 0.62–0.63, but an ATR-only score gives the same 0.633, and its direction AUC is 0.512. The models learned volatility, not direction. Every model lost money on the test days after the 0.2% round-trip cost.
+- LLM audit: of 10 Gemini claims, 5 were wrong, exaggerated or unsupported and 3 were correct. Gemini agreed with Claude's rebuttal in 6 of 6 rounds.
 - v2 changes: no bear-market penny-stock exception, minimum price $5, ETFs/ETNs excluded, 2 trades per day, volume ×3.
 
 ## Live operation issues and fixes
