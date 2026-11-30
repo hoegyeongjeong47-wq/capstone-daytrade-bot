@@ -1,0 +1,40 @@
+﻿
+[QQQ 1h] 2024-01-03 ~ 2026-11-25  (722 days)  corr(first hr, last 30m) = +0.042
+
+### 1) Intraday momentum, first hr >= +0.5%   (holdout from 2025-12-07)
+  design   n=  70 ( 36.3/yr)  avg -0.156%  win  20%  PF 0.24  t=-4.93  total   -10.4%  CAGR  -5.5%
+  holdout  n=  43 ( 44.6/yr)  avg -0.227%  win  12%  PF 0.04  t=-7.78  total    -9.3%  CAGR  -9.6%
+
+###    variant: first hr > 0   (holdout from 2025-12-07)
+  design   n= 245 (127.1/yr)  avg -0.177%  win  17%  PF 0.17  t=-10.47  total   -35.3%  CAGR -20.2%
+  holdout  n= 123 (127.6/yr)  avg -0.211%  win  11%  PF 0.05  t=-12.54  total   -22.9%  CAGR -23.6%
+
+###    baseline: every day last 30m   (holdout from 2025-12-07)
+  design   n= 479 (248.5/yr)  avg -0.197%  win  17%  PF 0.15  t=-14.91  total   -61.1%  CAGR -38.7%
+  holdout  n= 243 (252.1/yr)  avg -0.192%  win  18%  PF 0.12  t=-12.67  total   -37.3%  CAGR -38.4%
+
+[daily] SPY 2000-10-16 ~ 2026-11-30, QQQ 2000-10-16 ~ 2026-11-30
+
+### 2) SPY gap-down >=1% above SMA200, open->close   (holdout from 2018-03-16)
+  design   n=  50 (  2.9/yr)  avg -0.308%  win  38%  PF 0.45  t=-2.14  total   -14.5%  CAGR  -0.9%
+  holdout  n=  65 (  7.5/yr)  avg -0.132%  win  45%  PF 0.71  t=-1.02  total    -8.6%  CAGR  -1.0%
+
+###    baseline: every day open->close   (holdout from 2018-03-16)
+  design   n=4381 (251.6/yr)  avg -0.190%  win  40%  PF 0.56  t=-12.76  total  -100.0%  CAGR -38.9%
+  holdout  n=2188 (251.3/yr)  avg -0.186%  win  40%  PF 0.54  t=-9.67  total   -98.4%  CAGR -38.0%
+
+### 3) QQQ IBS<0.2 above SMA200 (hold <=3d)   (holdout from 2018-03-16)
+  design   n= 392 ( 22.5/yr)  avg +0.038%  win  61%  PF 1.06  t=+0.41  total    +8.7%  CAGR  +0.5%
+  holdout  n= 222 ( 25.5/yr)  avg +0.191%  win  63%  PF 1.32  t=+1.67  total   +48.0%  CAGR  +4.6%
+
+###    baseline: any day above SMA200, hold 3d   (holdout from 2018-03-16)
+  design   n=3073 (176.5/yr)  avg -0.075%  win  53%  PF 0.89  t=-2.31  total   -93.9%  CAGR -14.9%
+  holdout  n=1768 (203.1/yr)  avg +0.022%  win  54%  PF 1.03  t=+0.46  total    +2.7%  CAGR  +0.3%
+
+### 4) SPY turn-of-month (T-4 close -> T+3 close)   (holdout from 2018-03-16)
+  design   n= 148 (  8.5/yr)  avg +0.133%  win  61%  PF 1.19  t=+0.79  total   +18.0%  CAGR  +1.0%
+  holdout  n=  83 (  9.5/yr)  avg +0.305%  win  58%  PF 1.46  t=+1.32  total   +26.5%  CAGR  +2.7%
+
+###    baseline: random 7-day holds above SMA200   (holdout from 2018-03-16)
+  design   n=3080 (176.9/yr)  avg +0.074%  win  57%  PF 1.10  t=+2.05  total  +424.4%  CAGR +10.0%
+  holdout  n=1780 (204.4/yr)  avg +0.150%  win  58%  PF 1.20  t=+2.86  total  +825.3%  CAGR +29.1%

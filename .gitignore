@@ -1,0 +1,22 @@
+# secrets / credentials
+.env
+.env.*
+!.env.example
+*.token*
+.toss_token_cache.json
+
+# runtime state and personal trading logs
+*_state.json
+position_meta.json
+risk_flags.json
+*.csv
+*.csv.bak
+*.bak
+bars_archive/
+
+# data / caches
+*.pkl
+*.jsonl
+backtest_cache.json
+__pycache__/
+.venv/

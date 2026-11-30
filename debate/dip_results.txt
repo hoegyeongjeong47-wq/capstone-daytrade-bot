@@ -1,0 +1,32 @@
+﻿data 2026-09-03 ~ 2026-11-27 (60 days)
+
+== Gemini spec, cost sensitivity (per side, incl. commission) ==
+cost 0.05%/side                        ret  +0.05%  n=  5  win  40%  avg +0.03%  PF 1.03  MDD -2.3%
+cost 0.15%/side                        ret  -0.90%  n=  5  win  40%  avg -0.17%  PF 0.83  MDD -2.6%
+cost 0.30%/side                        ret  -2.30%  n=  5  win  40%  avg -0.47%  PF 0.61  MDD -3.2%
+
+Trades (cost 0.15%/side):
+      date  sym      entry       exit    ret  why
+2026-10-08 SOXL 140.899994 138.081994 -2.29% STOP
+2026-10-16 TSLA 352.559998 351.829987 -0.51%  EOD
+2026-11-05 TSLA 347.369995 351.869355 +0.99% VWAP
+2026-11-17 SOXL  46.380001  48.034718 +3.26% VWAP
+2026-11-20 SOXL  36.557701  35.826547 -2.29% STOP
+  1st half                             ret  -2.18%  n=  1  win   0%  avg -2.29%  PF 0.00  MDD -2.2%
+  2nd half                             ret  +1.31%  n=  4  win  50%  avg +0.36%  PF 1.52  MDD -2.2%
+
+by exit:       count      mean
+why                  
+EOD       1 -0.005060
+STOP      2 -0.022936
+VWAP      2  0.021247
+
+== Neighbourhood robustness (cost 0.15%) ==
+dev 1.5% rsi<=25                       ret  -2.53%  n=  6  win  33%  avg -0.43%  PF 0.62  MDD -4.3%
+dev 1.5% rsi<=30                       ret  -3.20%  n= 12  win  33%  avg -0.25%  PF 0.80  MDD -8.9%
+dev 2.0% rsi<=25                       ret  -2.53%  n=  6  win  33%  avg -0.43%  PF 0.62  MDD -4.3%
+dev 2.0% rsi<=30                       ret  +0.09%  n= 10  win  40%  avg +0.05%  PF 1.04  MDD -6.8%
+dev 2.5% rsi<=25                       ret  -0.90%  n=  5  win  40%  avg -0.17%  PF 0.83  MDD -2.6%
+dev 2.5% rsi<=30                       ret  +0.09%  n= 10  win  40%  avg +0.05%  PF 1.04  MDD -6.8%
+dev 3.0% rsi<=25                       ret  -3.50%  n=  4  win  25%  avg -0.91%  PF 0.47  MDD -4.3%
+dev 3.0% rsi<=30                       ret  -4.63%  n=  8  win  25%  avg -0.58%  PF 0.66  MDD -8.4%
