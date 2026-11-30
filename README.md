@@ -1,4 +1,4 @@
-# Is There an Edge? — Retail Intraday Trading Bot (Capstone)
+# From −13% to Risk-Controlled: Diagnosing and Redesigning a Live Day-Trading Bot (Capstone)
 
 Interactive Data Science Capstone Design, Final Project (custom).
 
@@ -20,6 +20,10 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 | `results/llm_claims.md` | Audit of the LLM debate: 10 Gemini claims checked against code, backtests and logs, plus a sycophancy count |
 | `docs/index.html` | Interactive dashboard (tabs, sortable tables, filters, charts). Rebuild with `python docs/build_dashboard.py`. Served with GitHub Pages from `/docs` |
 | `debate/` | Claude × Gemini cross-debate experiments: Gemini's dip-reversal proposal and four documented anomalies, each tested on design and holdout splits (`*_results.txt`) |
+
+## Pre-registered v2 predictions
+
+Before v2's first live session, 8 predictions with fixed thresholds were committed in [`results/v2_predictions.md`](results/v2_predictions.md) (commit `f4a1f0e`, 2026-12-01 04:54 KST). They are scored after Dec 22.
 
 ## Key results
 
