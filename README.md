@@ -22,6 +22,18 @@ A live US-equity day-trading bot on the Toss Securities Open API, built with fre
 - Intraday candidates did not survive a 0.2% round-trip cost. IBS and turn-of-month effects were weak and not significant in the design period.
 - v2 changes: no bear-market penny-stock exception, minimum price $5, ETFs/ETNs excluded, 2 trades per day, volume ×3.
 
+## Live operation issues and fixes
+
+| Date (KST) | Problem | Cause | Fix |
+|---|---|---|---|
+| Nov 24 & 26 | Stops on AKAN and DKI filled at −10.4% and −5.2% (set to −3.5%) | Market-order stops on $1–6 stocks | v2: $5 minimum price, penny-stock exception removed, slippage logged on every fill |
+| Fri Nov 27 | BE and COHR not closed at the forced-close time | Not in the logs | Positions were carried over the weekend |
+| Mon Nov 30 | BE and COHR sell orders failed | A 401 auth error, then three threads (scan, sync, 5-s monitor) each requested new tokens at once and retried every 5 s, hitting the API rate limit (429) | `client.py`: one token request at a time (lock), 30 s → 5 min backoff, token cache that survives restarts, at most one re-auth after a 401 |
+| Nov 30 | Bot failed to start in VS Code | VS Code picked an empty virtualenv (`ModuleNotFoundError`) | Interpreter pinned to `.venv` |
+| Nov 30 | Code and tests disagreed on the entry cutoff | A research change reached the tests but not the code | Aligned to 11:00 ET |
+
+`bot/test_daytrade.py` covers partial sell fills, zero fills, ghost and orphan positions, minimum target and trailing stop, and early-close days.
+
 ## Run
 
 ```bash
